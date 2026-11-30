@@ -1,11 +1,12 @@
 # Session State
-**Updated:** 2026-11-27 21:25
+**Updated:** 2026-11-30 09:20
 **Chat:** bulkapparel-deals-check
 
 ## Currently Working On
-Black Friday check is done and texted to Ben. Waiting for Cyber Monday: a one-time job on the Mac opens a session here on Mon Nov 30, 2026 at 9:07 am to rerun the BulkApparel deal check and text Ben the result.
+The Cyber Monday check is done and texted to Ben (Nov 30). All three deal checks Ben asked for on Nov 18 are finished; nothing is running.
 
 ## Done This Session
+- Cyber Monday check (Nov 30): code CMSALE15 takes 15% off any size order, today only, with free shipping kept at $79. It beats Black Friday (12%) and Nov 18 (7%), and unlike before the code also replaces the bulk discount on big orders ($1,078 came to $916.64 against $970.56). 1717 prices unchanged. Findings in DEALS-2026-11-30.md, texted to Ben.
 - Claude's replace tags brought up to date with the new order (Nov 27 evening): shirts whose replacement is now ordered carry "claude: replacement ordered"; the ones still to buy keep "claude: replace".
 - New order added to the bought list (Nov 27 evening): Ben placed a fourth BulkApparel order that day; its lines were read from his order history and added to the bought list and bought tags on the color page (kept on the server, not in this public repo).
 - Phone fixes on the color page (Nov 27): Tags row moved out of Filters; the single-color viewer now clears the phone's status bar, has a round close button on the photo and closes on a swipe down (its buttons had been hidden under the status bar).
@@ -22,14 +23,13 @@ Black Friday check is done and texted to Ben. Waiting for Cyber Monday: a one-ti
 ### Waiting on someone else
 - Nothing.
 ### For Claude
-- **Run the Cyber Monday check on Mon Nov 30, 2026.** It starts by itself at 9:07 am (or when the Mac next wakes). Follow BLACK-FRIDAY-CHECK.md: recheck BulkApparel, compare against Nov 18 and Black Friday (DEALS-2026-11-27.md), write DEALS-2026-11-30.md, commit, text Ben.
+- Nothing.
 
 ## Key Decisions / Context
 - Safari on the Mac has a guest BulkApparel cart holding two Yam M from the button test (Nov 27); Safari cannot be scripted to empty it. Harmless, nothing ordered.
-- The Cyber Monday job is `com.benmartel.bulkapparel-cybermonday` in LaunchAgents; it runs `scrape/bf_job.py`, which opens a Remote Control session here with the task, and texts Ben if the session cannot start. Needs the Mac on, cmux and Chrome running.
-- Chrome on the Mac is signed in to Ben's BulkApparel account again (he signed in Nov 27 evening). The Monday cart test would land in his real account cart: still never order or enter payment, and empty the cart after.
+- The Cyber Monday job (`com.benmartel.bulkapparel-cybermonday` in LaunchAgents) ran on Nov 30 and has no further work; it runs `scrape/bf_job.py`, which opens a Remote Control session here with the task, and texts Ben if the session cannot start. Needs the Mac on, cmux and Chrome running.
+- Chrome on the Mac is signed in to Ben's BulkApparel account again (he signed in Nov 27 evening). The Nov 30 cart test ran in his account cart, which was empty before and was emptied after.
 - Ben, Nov 27: browser work must not take focus while he is at the Mac. Open tabs in the background of the rearmost Chrome window (make the tab, then set that window's active tab back), never `open location` or activate.
-- A second code, BFSALE12 (12% off), was working on Nov 27; the morning check missed it. On Monday test it alongside GRATEFUL10 and AUTUMN7.
+- Codes as of Nov 30: CMSALE15 (15%, billed as Cyber Monday only), BFSALE12 (12%, still working), AUTUMN7 (7%, still listed); GRATEFUL10 has expired.
 - `scrape/site.py` drives Chrome through Apple Events. Cart page notes for Monday: the code box is `#formCouponDesktopInput` with button `#couponid`, the quantity box is `input.input-quantity.qty`, and the summary is `.new-cart-sidebar__container`. After applying a code over $250 the summary shows the old bulk line until the cart page is reloaded.
-- GRATEFUL10 is billed as a Thanksgiving "today only" code; on Monday check first whether it still works.
 - Pushing to main deploys the public site at bulkapparel.benmartel.com and the repo is public, so keep private details out of commits.
